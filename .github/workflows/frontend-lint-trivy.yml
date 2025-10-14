@@ -12,8 +12,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
+      - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Show repo structure
+        run: ls -R
 
       - name: Set up Node.js
         uses: actions/setup-node@v3
@@ -21,28 +24,40 @@ jobs:
           node-version: '20'
 
       - name: Install dependencies
-        run: npm install
+        run: |
+          cd frontendapp
+          npm ci || npm install
+
+      - name: Verify ESLint install
+        run: |
+          cd frontendapp
+          npx eslint --version
 
       - name: Run ESLint
-        run: npx eslint . --max-warnings=0
+        run: |
+          cd frontendapp
+          chmod +x ./node_modules/.bin/eslint || true
+          npx eslint . --max-warnings=0
 
   trivy-scan:
     name: Scan Docker Image with Trivy
     runs-on: ubuntu-latest
-    needs: lint  # Runs only if lint succeeds
+    needs: lint
 
     steps:
-      - name: Checkout code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Build Docker image
-        run: docker build -t frontend-app:latest .
+        run: |
+          cd frontendapp
+          docker build -t frontend-app:latest .
 
       - name: Scan filesystem with Trivy
         uses: aquasecurity/trivy-action@master
         with:
           scan-type: fs
-          scan-path: .
+          scan-path: ./frontendapp
           format: table
           exit-code: 0
           ignore-unfixed: true
