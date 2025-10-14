@@ -1,0 +1,30 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Users\pmdin\AppData\Roaming\npm\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.6.1
+2 info using node@v22.19.0
+3 silly config load:file:C:\Users\pmdin\AppData\Roaming\npm\node_modules\npm\npmrc
+4 silly config load:file:C:\Practice\Frontend-app\.npmrc
+5 silly config load:file:C:\Users\pmdin\.npmrc
+6 silly config load:file:C:\Users\pmdin\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm init @eslint/config@latest
+8 verbose argv "init" "@eslint/config@latest"
+9 verbose logfile logs-max:10 dir:C:\Practice\Frontend-app\UserspmdinAppDataRoamingnpm\_logs\2025-10-14T06_51_48_193Z-
+10 verbose logfile C:\Practice\Frontend-app\UserspmdinAppDataRoamingnpm\_logs\2025-10-14T06_51_48_193Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:2197815296 maxSize:549453824 maxEntrySize:274726912
+13 http fetch GET 200 https://registry.npmjs.org/@eslint%2fcreate-config 526ms (cache miss)
+14 silly packumentCache heap:2197815296 maxSize:549453824 maxEntrySize:274726912
+15 verbose stack Error: canceled
+15 verbose stack     at exec (C:\Users\pmdin\AppData\Roaming\npm\node_modules\npm\node_modules\libnpmexec\lib\index.js:291:19)
+15 verbose stack     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+15 verbose stack     at async Init.execCreate (C:\Users\pmdin\AppData\Roaming\npm\node_modules\npm\lib\commands\init.js:143:5)
+15 verbose stack     at async Init.exec (C:\Users\pmdin\AppData\Roaming\npm\node_modules\npm\lib\commands\init.js:46:14)
+15 verbose stack     at async Npm.exec (C:\Users\pmdin\AppData\Roaming\npm\node_modules\npm\lib\npm.js:208:9)
+15 verbose stack     at async module.exports (C:\Users\pmdin\AppData\Roaming\npm\node_modules\npm\lib\cli\entry.js:67:5)
+16 error canceled
+17 verbose cwd C:\Practice\Frontend-app
+18 verbose os Windows_NT 10.0.26200
+19 verbose node v22.19.0
+20 verbose npm  v11.6.1
+21 verbose exit 1
+22 verbose code 1
+23 error A complete log of this run can be found in: C:\Practice\Frontend-app\UserspmdinAppDataRoamingnpm\_logs\2025-10-14T06_51_48_193Z-debug-0.log
