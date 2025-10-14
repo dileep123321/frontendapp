@@ -19,6 +19,6 @@
   },
   "homepage": "https://github.com/dileep123321/frontendapp#readme",
   "devDependencies": {
-    "eslint": "^9.37.0"
+    "eslint": "^8.57.1"
   }
 }

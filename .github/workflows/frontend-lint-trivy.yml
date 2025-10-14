@@ -30,6 +30,25 @@ jobs:
       - name: Install dependencies
         run: npm ci || npm install
 
+      - name: Create ESLint config if missing
+        run: |
+          if [ ! -f "eslint.config.js" ]; then
+            echo "No ESLint config found. Creating fallback eslint.config.js..."
+            cat << 'EOF' > eslint.config.js
+            export default [
+              {
+                rules: {
+                  "no-unused-vars": "warn",
+                  "no-console": "off",
+                  "semi": ["error", "always"]
+                }
+              }
+            ];
+            EOF
+          fi
+          echo "ESLint config ready."
+          cat eslint.config.js
+
       - name: Run ESLint
         run: |
           chmod -R +x node_modules/.bin || true
