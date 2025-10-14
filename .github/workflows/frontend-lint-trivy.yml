@@ -8,7 +8,7 @@ on:
 
 jobs:
   lint:
-    name: Lint Frontend Code
+    name: Lint React Code
     runs-on: ubuntu-latest
 
     steps:
@@ -32,27 +32,39 @@ jobs:
 
       - name: Create ESLint config if missing
         run: |
-          if [ ! -f "eslint.config.js" ]; then
-            echo "No ESLint config found. Creating fallback eslint.config.js..."
-            cat > eslint.config.js <<'EOF'
-export default [
-  {
-    rules: {
-      "no-unused-vars": "warn",
-      "no-console": "off",
-      "semi": ["error", "always"]
-    }
+          if [ ! -f ".eslintrc.js" ]; then
+            echo "No ESLint config found. Creating fallback .eslintrc.js..."
+            cat > .eslintrc.js <<'EOF'
+module.exports = {
+  env: {
+    browser: true,
+    es2021: true
+  },
+  extends: [
+    'eslint:recommended',
+    'plugin:react/recommended'
+  ],
+  parserOptions: {
+    ecmaFeatures: { jsx: true },
+    ecmaVersion: 12,
+    sourceType: 'module'
+  },
+  plugins: ['react'],
+  rules: {
+    'no-unused-vars': 'warn',
+    'no-console': 'off',
+    'semi': ['error', 'always']
   }
-];
+};
 EOF
           fi
           echo "ESLint config ready."
-          cat eslint.config.js
+          cat .eslintrc.js
 
       - name: Run ESLint
         run: |
           chmod -R +x node_modules/.bin || true
-          npx eslint . --max-warnings=0
+          npx eslint src/ --ext .js,.jsx,.ts,.tsx --max-warnings=0
 
   trivy-scan:
     name: Scan Docker Image with Trivy
@@ -64,7 +76,7 @@ EOF
         uses: actions/checkout@v4
 
       - name: Build Docker image
-        run: docker build -t frontend-app:latest .
+        run: docker build -t reactapp:latest .
 
       - name: Scan filesystem with Trivy
         uses: aquasecurity/trivy-action@master
@@ -78,7 +90,7 @@ EOF
       - name: Scan Docker image with Trivy
         uses: aquasecurity/trivy-action@master
         with:
-          image-ref: frontend-app:latest
+          image-ref: reactapp:latest
           format: json
           exit-code: 0
           ignore-unfixed: true
