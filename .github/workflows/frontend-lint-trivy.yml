@@ -34,17 +34,17 @@ jobs:
         run: |
           if [ ! -f "eslint.config.js" ]; then
             echo "No ESLint config found. Creating fallback eslint.config.js..."
-            cat << 'EOF' > eslint.config.js
-            export default [
-              {
-                rules: {
-                  "no-unused-vars": "warn",
-                  "no-console": "off",
-                  "semi": ["error", "always"]
-                }
-              }
-            ];
-            EOF
+            cat > eslint.config.js <<'EOF'
+export default [
+  {
+    rules: {
+      "no-unused-vars": "warn",
+      "no-console": "off",
+      "semi": ["error", "always"]
+    }
+  }
+];
+EOF
           fi
           echo "ESLint config ready."
           cat eslint.config.js
